@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<salongiTeenused>
+    <salon>
+        <nimi>Ilu ja Stiil Salon</nimi>
+        <aadress>Tallinn, Narva mnt 5</aadress>
+        <telefon>+372 5555 0000</telefon>
+        <email>info@salon.ee</email>
+        <lahtiolekuajad>
+            <tööpäevad>E-R: 9:00-18:00</tööpäevad>
+            <laupäev>L: 10:00-16:00</laupäev>
+            <pühapäev>P: Suletud</pühapäev>
+        </lahtiolekuajad>
+    </salon>
+    
+    <teenused>
+        <teenus id="1" kategooria="juuksur">
+            <nimi>Juukselõikus naistele</nimi>
+            <kirjeldus>Professionaalne juukselõikus naistele, sisaldab juuste pesemist ja föönimist</kirjeldus>
+            <kestus ühik="minutit">60</kestus>
+            <hind ühik="EUR">35.00</hind>
+            <töötaja>Maria Tamm</töötaja>
+        </teenus>
+        
+        <teenus id="2" kategooria="juuksur">
+            <nimi>Juukselõikus meestele</nimi>
+            <kirjeldus>Klassikaline või moodne juukselõikus meestele</kirjeldus>
+            <kestus ühik="minutit">30</kestus>
+            <hind ühik="EUR">25.00</hind>
+            <töötaja>Kati Mägi</töötaja>
+        </teenus>
+        
+        <teenus id="3" kategooria="juuksur">
+            <nimi>Juuste värvimine</nimi>
+            <kirjeldus>Täielik juuste värvimine kvaliteetsete värvidega</kirjeldus>
+            <kestus ühik="minutit">120</kestus>
+            <hind ühik="EUR">65.00</hind>
+            <töötaja>Maria Tamm</töötaja>
+        </teenus>
+        
+        <teenus id="4" kategooria="kosmeetika">
+            <nimi>Näohooldus</nimi>
+            <kirjeldus>Klassikaline näohooldus, sisaldab puhastust, koorimist ja maski</kirjeldus>
+            <kestus ühik="minutit">90</kestus>
+            <hind ühik="EUR">45.00</hind>
+            <töötaja>Anna Kask</töötaja>
+        </teenus>
+        
+        <teenus id="5" kategooria="maniküür">
+            <nimi>Maniküür</nimi>
+            <kirjeldus>Klassikaline maniküür koos lakiga</kirjeldus>
+            <kestus ühik="minutit">60</kestus>
+            <hind ühik="EUR">30.00</hind>
+            <töötaja>Liis Saar</töötaja>
+        </teenus>
+        
+        <teenus id="6" kategooria="maniküür">
+            <nimi>Geellakk</nimi>
+            <kirjeldus>Püsimaniküür geelakiga, kestab kuni 3 nädalat</kirjeldus>
+            <kestus ühik="minutit">75</kestus>
+            <hind ühik="EUR">40.00</hind>
+            <töötaja>Liis Saar</töötaja>
+        </teenus>
+        
+        <teenus id="7" kategooria="pediküür">
+            <nimi>Pediküür</nimi>
+            <kirjeldus>Täielik pediküür koos kõva naha eemaldamisega</kirjeldus>
+            <kestus ühik="minutit">90</kestus>
+            <hind ühik="EUR">35.00</hind>
+            <töötaja>Liis Saar</töötaja>
+        </teenus>
+        
+        <teenus id="8" kategooria="massaaž">
+            <nimi>Selg-õla massaaž</nimi>
+            <kirjeldus>Lõõgastav selg ja õlgade massaaž</kirjeldus>
+            <kestus ühik="minutit">45</kestus>
+            <hind ühik="EUR">35.00</hind>
+            <töötaja>Eva Tamm</töötaja>
+        </teenus>
+        
+        <teenus id="9" kategooria="massaaž">
+            <nimi>Täiskeha massaaž</nimi>
+            <kirjeldus>Lõõgastav kogu keha massaaž</kirjeldus>
+            <kestus ühik="minutit">90</kestus>
+            <hind ühik="EUR">60.00</hind>
+            <töötaja>Eva Tamm</töötaja>
+        </teenus>
+        
+        <teenus id="10" kategooria="kosmeetika">
+            <nimi>Ripsmed ja kulmud</nimi>
+            <kirjeldus>Ripsmetevärvimine ja kulmude kujundamine</kirjeldus>
+            <kestus ühik="minutit">45</kestus>
+            <hind ühik="EUR">25.00</hind>
+            <töötaja>Anna Kask</töötaja>
+        </teenus>
+    </teenused>
+    
+    <broneeringud>
+        <broneering id="1">
+            <klient>
+                <nimi>Tiina Kukk</nimi>
+                <email>tiina@example.com</email>
+                <telefon>+372 5555 1111</telefon>
+            </klient>
+            <teenus_id>1</teenus_id>
+            <kuupäev>2024-12-15</kuupäev>
+            <algusaeg>10:00</algusaeg>
+            <lõppaeg>11:00</lõppaeg>
+            <staatus>kinnitatud</staatus>
+            <märkused>Palun lõigake mitte liiga lühikeseks</märkused>
+        </broneering>
+        
+        <broneering id="2">
+            <klient>
+                <nimi>Mari Mets</nimi>
+                <email>mari@example.com</email>
+                <telefon>+372 5555 2222</telefon>
+            </klient>
+            <teenus_id>4</teenus_id>
+            <kuupäev>2024-12-15</kuupäev>
+            <algusaeg>13:00</algusaeg>
+            <lõppaeg>14:30</lõppaeg>
+            <staatus>ootel</staatus>
+        </broneering>
+        
+        <broneering id="3">
+            <klient>
+                <nimi>Kati Pill</nimi>
+                <email>kati@example.com</email>
+                <telefon>+372 5555 3333</telefon>
+            </klient>
+            <teenus_id>6</teenus_id>
+            <kuupäev>2024-12-16</kuupäev>
+            <algusaeg>14:00</algusaeg>
+            <lõppaeg>15:15</lõppaeg>
+            <staatus>kinnitatud</staatus>
+        </broneering>
+    </broneeringud>
+</salongiTeenused>
