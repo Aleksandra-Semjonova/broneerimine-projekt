@@ -170,6 +170,31 @@ exports.createBroneering = async (req, res) => {
       .populate('teenus', 'nimi kestus hind')
       .populate('kasutaja', 'nimi email telefon');
     
+    // Send emails (don't wait for them, run in background)
+    const User = require('../models/User');
+    const { sendBookingConfirmation, sendAdminNotification } = require('../utils/emailService');
+    
+    // Send confirmation to client
+    sendBookingConfirmation(req.user.email, populatedBroneering).catch(err => 
+      console.error('Failed to send confirmation email:', err)
+    );
+    
+    // Send notification to all admins
+    User.find({ roll: 'admin' }).select('email').then(admins => {
+      const adminEmails = admins.map(admin => admin.email);
+      if (adminEmails.length > 0) {
+        sendAdminNotification(
+          adminEmails, 
+          populatedBroneering, 
+          {
+            nimi: req.user.nimi,
+            email: req.user.email,
+            telefon: req.user.telefon
+          }
+        ).catch(err => console.error('Failed to send admin notification:', err));
+      }
+    }).catch(err => console.error('Failed to fetch admins:', err));
+    
     res.status(201).json({
       success: true,
       data: populatedBroneering
@@ -284,11 +309,15 @@ exports.getVabadAjad = async (req, res) => {
     const bookingDate = new Date(date);
     bookingDate.setHours(0, 0, 0, 0);
     
+    console.log('Checking slots for date:', bookingDate);
+    
     // Get all bookings for that date
     const existingBookings = await Broneering.find({
       kuupäev: bookingDate,
       staatus: { $in: ['ootel', 'kinnitatud'] }
-    }).select('algusaeg lõppaeg');
+    }).select('algusaeg lõppaeg').populate('teenus', 'nimi');
+    
+    console.log('Existing bookings:', existingBookings.length);
     
     // Working hours: 9:00 - 18:00
     const workStart = 9 * 60; // 540 minutes
@@ -296,6 +325,7 @@ exports.getVabadAjad = async (req, res) => {
     const slotDuration = 30; // 30 minute slots
     
     const availableSlots = [];
+    const unavailableSlots = [];
     
     for (let time = workStart; time < workEnd; time += slotDuration) {
       const hours = Math.floor(time / 60);
@@ -303,23 +333,32 @@ exports.getVabadAjad = async (req, res) => {
       const timeSlot = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
       
       // Check if this slot overlaps with any booking
-      const isAvailable = !existingBookings.some(booking => {
-        const bookingStart = booking.algusaeg;
-        const bookingEnd = booking.lõppaeg;
+      const booking = existingBookings.find(b => {
+        const bookingStart = b.algusaeg;
+        const bookingEnd = b.lõppaeg;
         return timeSlot >= bookingStart && timeSlot < bookingEnd;
       });
       
-      if (isAvailable) {
+      if (!booking) {
         availableSlots.push(timeSlot);
+      } else {
+        unavailableSlots.push({
+          time: timeSlot,
+          service: booking.teenus?.nimi || 'Broneeritud'
+        });
       }
     }
+    
+    console.log('Available:', availableSlots.length, 'Unavailable:', unavailableSlots.length);
     
     res.json({
       success: true,
       kuupäev: bookingDate,
-      data: availableSlots
+      data: availableSlots,
+      unavailable: unavailableSlots
     });
   } catch (error) {
+    console.error('Error in getVabadAjad:', error);
     res.status(500).json({ 
       success: false, 
       message: error.message 

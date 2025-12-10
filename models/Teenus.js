@@ -23,7 +23,7 @@ const teenusSchema = new mongoose.Schema({
   kategooria: {
     type: String,
     required: true,
-    enum: ['juuksur', 'kosmeetika', 'maniküür', 'pediküür', 'massaaž', 'muu']
+    enum: ['Juuksur', 'Näohooldus', 'Küünehooldus', 'Massaaž']
   },
   aktiivne: {
     type: Boolean,

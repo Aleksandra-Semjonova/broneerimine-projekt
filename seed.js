@@ -56,77 +56,84 @@ const seedData = async () => {
 
     console.log('Test clients created');
 
-    // Create services
+    // Create services with new categories
     const teenused = await Teenus.insertMany([
-      {
-        nimi: 'Juukselõikus naistele',
-        kirjeldus: 'Professionaalne juukselõikus naistele, sisaldab juuste pesemist ja föönimist',
-        kestus: 60,
-        hind: 35,
-        kategooria: 'juuksur'
-      },
+      // JUUKSUR (Стрижки и окрашивание)
       {
         nimi: 'Juukselõikus meestele',
         kirjeldus: 'Klassikaline või moodne juukselõikus meestele',
         kestus: 30,
         hind: 25,
-        kategooria: 'juuksur'
+        kategooria: 'Juuksur'
+      },
+      {
+        nimi: 'Juukselõikus naistele',
+        kirjeldus: 'Professionaalne juukselõikus naistele, sisaldab juuste pesemist ja föönimist',
+        kestus: 60,
+        hind: 35,
+        kategooria: 'Juuksur'
       },
       {
         nimi: 'Juuste värvimine',
         kirjeldus: 'Täielik juuste värvimine kvaliteetsete värvidega',
         kestus: 120,
         hind: 65,
-        kategooria: 'juuksur'
+        kategooria: 'Juuksur'
       },
+      
+      // NÄOHOOLDUS (Уход за лицом, брови, ресницы)
       {
         nimi: 'Näohooldus',
         kirjeldus: 'Klassikaline näohooldus, sisaldab puhastust, koorimist ja maski',
         kestus: 90,
         hind: 45,
-        kategooria: 'kosmeetika'
-      },
-      {
-        nimi: 'Maniküür',
-        kirjeldus: 'Klassikaline maniküür koos lakiga',
-        kestus: 60,
-        hind: 30,
-        kategooria: 'maniküür'
-      },
-      {
-        nimi: 'Geellakk',
-        kirjeldus: 'Püsimaniküür geelakiga, kestab kuni 3 nädalat',
-        kestus: 75,
-        hind: 40,
-        kategooria: 'maniküür'
-      },
-      {
-        nimi: 'Pediküür',
-        kirjeldus: 'Täielik pediküür koos kõva naha eemaldamisega',
-        kestus: 90,
-        hind: 35,
-        kategooria: 'pediküür'
-      },
-      {
-        nimi: 'Selg-õla massaaž',
-        kirjeldus: 'Lõõgastav selg ja õlgade massaaž',
-        kestus: 45,
-        hind: 35,
-        kategooria: 'massaaž'
-      },
-      {
-        nimi: 'Täiskeha massaaž',
-        kirjeldus: 'Lõõgastav kogu keha massaaž',
-        kestus: 90,
-        hind: 60,
-        kategooria: 'massaaž'
+        kategooria: 'Näohooldus'
       },
       {
         nimi: 'Ripsmed ja kulmud',
         kirjeldus: 'Ripsmetevärvimine ja kulmude kujundamine',
         kestus: 45,
         hind: 25,
-        kategooria: 'kosmeetika'
+        kategooria: 'Näohooldus'
+      },
+      {
+        nimi: 'Geellakk',
+        kirjeldus: 'Püsimanikküür geelakiga, kestab kuni 3 nädalat',
+        kestus: 75,
+        hind: 40,
+        kategooria: 'Näohooldus'
+      },
+      
+      // KÜÜNEHOOLDUS (Маникюр, педикюр, гель-лак)
+      {
+        nimi: 'Maniküür',
+        kirjeldus: 'Klassikaline maniküür koos lakiga',
+        kestus: 60,
+        hind: 30,
+        kategooria: 'Küünehooldus'
+      },
+      {
+        nimi: 'Pediküür',
+        kirjeldus: 'Täielik pediküür koos kõva naha eemaldamisega',
+        kestus: 90,
+        hind: 35,
+        kategooria: 'Küünehooldus'
+      },
+      
+      // MASSAAŽ (Массаж)
+      {
+        nimi: 'Selg-õla massaaž',
+        kirjeldus: 'Lõõgastav selg ja õlgade massaaž',
+        kestus: 45,
+        hind: 35,
+        kategooria: 'Massaaž'
+      },
+      {
+        nimi: 'Täiskeha massaaž',
+        kirjeldus: 'Lõõgastav kogu keha massaaž',
+        kestus: 90,
+        hind: 60,
+        kategooria: 'Massaaž'
       }
     ]);
 

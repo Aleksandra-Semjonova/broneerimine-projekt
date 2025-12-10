@@ -106,6 +106,7 @@
             <algusaeg>10:00</algusaeg>
             <lõppaeg>11:00</lõppaeg>
             <staatus>kinnitatud</staatus>
+            <makstud>jah</makstud>
             <märkused>Palun lõigake mitte liiga lühikeseks</märkused>
         </broneering>
         
@@ -120,6 +121,7 @@
             <algusaeg>13:00</algusaeg>
             <lõppaeg>14:30</lõppaeg>
             <staatus>ootel</staatus>
+            <makstud>ei</makstud>
         </broneering>
         
         <broneering id="3">
@@ -133,6 +135,7 @@
             <algusaeg>14:00</algusaeg>
             <lõppaeg>15:15</lõppaeg>
             <staatus>kinnitatud</staatus>
+            <makstud>jah</makstud>
         </broneering>
     </broneeringud>
 </salongiTeenused>
